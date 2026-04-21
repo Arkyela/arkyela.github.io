@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daniela G. Dayag — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <style>
+      /* ---------- Reset & variables ---------- */
+      *{box-sizing:border-box;margin:0;padding:0}
+      :root{
+        --bg:#fbf8f2;
+        --card:#fffdf8;
+        --card-2:#fff;
+        --text:#1f2a2b;
+        --muted:#5f6b6d;
+        --accent:#ef7fbf;
+        --accent-2:#68cec2;
+        --accent-3:#9aa9ff;
+        --ink-soft:#385356;
+        --paper:#fffaf1;
+        --ring:rgba(30,167,155,0.35);
+        --glow:rgba(239,127,191,0.22);
+        --glass:rgba(255,255,255,0.8);
+        --radius:18px;
+        --maxw:1100px;
+      }
+      html{scroll-behavior:smooth}
+      body{font-family:Manrope,"Segoe UI",sans-serif;background:radial-gradient(1200px 800px at -15% -15%, rgba(239,127,191,0.16), rgba(239,127,191,0)),radial-gradient(900px 800px at 110% -8%, rgba(104,206,194,0.18), rgba(104,206,194,0)),var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;padding:28px;position:relative;min-height:100vh;overflow-x:hidden}
+      body::before,body::after{content:'';position:fixed;z-index:-1;pointer-events:none;filter:blur(0.5px)}
+      body::before{inset:auto auto -120px -120px;width:420px;height:420px;background:radial-gradient(circle, rgba(239,127,191,0.22), rgba(239,127,191,0));}
+      body::after{inset:-120px -100px auto auto;width:520px;height:520px;background:radial-gradient(circle, rgba(104,206,194,0.2), rgba(104,206,194,0));}
+
+      a{color:#166f77;text-underline-offset:3px;text-decoration-thickness:1.5px}
+      a:hover{color:#124c52}
+
+      /* ---------- Layout ---------- */
+      .container{max-width:var(--maxw);margin:0 auto;padding:12px}
+      header{position:sticky;top:12px;background:linear-gradient(160deg,rgba(255,255,255,0.88),rgba(255,255,255,0.72));backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid rgba(255,255,255,0.85);border-radius:16px;margin-bottom:24px;box-shadow:0 8px 30px rgba(25,42,45,0.08);z-index:15}
+      .brand{font-family:Fraunces,serif;font-weight:700;color:var(--text);font-size:22px;display:flex;align-items:center;gap:10px;letter-spacing:0.01em}
+      .logo-dot{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2) 62%,var(--accent-3));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 8px 20px var(--glow)}
+      nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px;position:relative;font-weight:600}
+      nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+      nav a:hover::after{transform:scaleX(1)}
+      nav a:focus{outline:2px dashed var(--accent-2);outline-offset:4px}
+
+      /* ---------- Hero ---------- */
+      .hero{background:linear-gradient(140deg,rgba(255,255,255,0.96),rgba(255,252,246,0.9));padding:40px;border-radius:var(--radius);display:flex;gap:24px;align-items:center;border:1px solid rgba(255,255,255,0.88);backdrop-filter: blur(6px);box-shadow:0 22px 50px rgba(32,44,46,0.1);position:relative;overflow:hidden}
+      .hero::before{content:'';position:absolute;inset:auto -90px -120px auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle, rgba(104,206,194,0.24), rgba(104,206,194,0));pointer-events:none}
+      .hero::after{content:'';position:absolute;top:-80px;left:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(154,169,255,0.2), rgba(154,169,255,0));pointer-events:none}
+      .hero-left{flex:1}
+      .eyebrow{font-size:12px;color:#3e7270;letter-spacing:0.11em;margin-bottom:8px;font-weight:700;text-transform:uppercase}
+      h1{font-family:Fraunces,serif;font-size:44px;line-height:1.08;margin-bottom:10px;font-weight:700}
+      h1 .last{font-weight:700;color:inherit;font-style:normal}
+      .name-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .name-row h1{background:linear-gradient(120deg,#1f2a2b,#1f2a2b 35%,#2d6a68 78%,#775fbd);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .bubbles{position:absolute;inset:0;pointer-events:none;z-index:1;transition:transform .25s ease-out}
+      .bubble{position:absolute;bottom:-60px;border-radius:50%;opacity:0;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.25));border:1px solid rgba(255,255,255,0.6);box-shadow:0 8px 20px rgba(104,206,194,0.2);animation:float-up linear infinite}
+      .bubble:nth-child(1){left:8%;width:18px;height:18px;animation-duration:13s;animation-delay:0s}
+      .bubble:nth-child(2){left:20%;width:14px;height:14px;animation-duration:11s;animation-delay:2s}
+      .bubble:nth-child(3){left:35%;width:22px;height:22px;animation-duration:15s;animation-delay:1s}
+      .bubble:nth-child(4){left:52%;width:16px;height:16px;animation-duration:12s;animation-delay:4s}
+      .bubble:nth-child(5){left:66%;width:26px;height:26px;animation-duration:17s;animation-delay:3s}
+      .bubble:nth-child(6){left:78%;width:13px;height:13px;animation-duration:10s;animation-delay:5s}
+      .bubble:nth-child(7){left:88%;width:20px;height:20px;animation-duration:14s;animation-delay:1.5s}
+      .bubble:nth-child(8){left:94%;width:12px;height:12px;animation-duration:9s;animation-delay:4.5s}
+      @keyframes float-up{
+        0%{transform:translateY(0) scale(0.85);opacity:0}
+        12%{opacity:0.7}
+        88%{opacity:0.35}
+        100%{transform:translateY(-380px) scale(1.1);opacity:0}
+      }
+      p.lead{color:var(--muted);max-width:60ch;font-size:17px}
+      .badges{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+      .badge{background:linear-gradient(180deg,#fff,#fffaf3);border:1px solid rgba(203,227,221,0.8);color:#3b4f52;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
+
+      /* animated avatar */
+      .avatar-wrap{width:260px;text-align:right}
+      .avatar{width:170px;height:170px;margin-left:auto;border-radius:26px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:30px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.35);box-shadow:0 16px 35px rgba(31,42,43,0.16)}
+      .avatar::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 120deg,var(--accent),var(--accent-2),#ffd494,var(--accent));animation:rotate 14s linear infinite;opacity:0.92}
+      .avatar::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.08),transparent)}
+      .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;position:relative;z-index:2}
+      @keyframes rotate{to{transform:rotate(360deg)}}
+
+      /* ---------- Cards & interactions ---------- */
+      .section{margin-top:40px}
+      .section-title{font-family:Fraunces,serif;font-weight:600;margin-bottom:14px;font-size:27px;letter-spacing:0.01em;display:inline-block;position:relative;padding-right:28px}
+      .section-title::after{content:'';position:absolute;right:0;top:50%;width:18px;height:18px;transform:translateY(-45%) rotate(45deg);border-radius:4px;background:linear-gradient(135deg,var(--accent-2),var(--accent));opacity:0.75}
+      .grid{display:grid;gap:20px}
+      .work-grid{grid-template-columns:repeat(2,1fr)}
+      .card{background:linear-gradient(180deg,var(--card),var(--card-2));padding:20px;border-radius:16px;border:1px solid rgba(206,224,220,0.64);box-shadow:0 8px 30px rgba(34,43,46,0.06);transform-origin:center center;transition:transform .3s cubic-bezier(.2,.9,.3,1),box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+      .card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent-2),var(--accent));opacity:0.9}
+      .card:hover{transform:translateY(-7px);box-shadow:0 18px 42px rgba(28,51,53,0.14);border-color:rgba(30,167,155,0.42)}
+      .work-grid .card:nth-child(odd):hover{transform:translateY(-8px) rotate(-0.8deg)}
+      .work-grid .card:nth-child(even):hover{transform:translateY(-8px) rotate(0.8deg)}
+      .card .meta{font-size:12px;color:#547173;margin-bottom:6px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+      .card h3{margin-bottom:8px;font-size:22px;font-family:Fraunces,serif;font-weight:600}
+      .card p{color:var(--muted)}
+
+      .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .tag{font-size:12px;padding:7px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(104,206,194,0.2),rgba(239,127,191,0.12));border:1px solid rgba(188,226,217,0.75);color:#48686a;cursor:default;transition:transform .18s,box-shadow .18s;font-weight:600}
+      .tag:hover{transform:translateY(-4px)}
+
+      .open-btn{padding:9px 13px;border-radius:10px;border:1px solid rgba(30,167,155,0.26);background:linear-gradient(130deg,rgba(255,255,255,0.92),rgba(242,255,252,0.9));cursor:pointer;color:#18575b;font-weight:700;transition:transform .2s, box-shadow .2s, border-color .2s}
+      .open-btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(30,167,155,0.22);border-color:rgba(30,167,155,0.55)}
+      .open-btn:focus-visible,.toggle:focus-visible,.close-btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+
+      /* modal */
+      .modal-backdrop{position:fixed;inset:0;background:rgba(16,22,25,0.5);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+      .modal{background:var(--card);max-width:760px;width:100%;border-radius:16px;padding:22px;border:1px solid rgba(206,224,220,0.7);box-shadow:0 24px 70px rgba(15,15,15,0.28)}
+      .modal h3{margin-bottom:8px;font-family:Fraunces,serif;font-size:28px}
+      .close-btn{background:none;border:0;font-size:20px;cursor:pointer;color:var(--muted)}
+
+      /* publication collapsed */
+      .pub{display:flex;gap:14px;align-items:flex-start}
+      .pub .details{max-height:64px;overflow:hidden;transition:max-height .36s ease}
+      .pub.expanded .details{max-height:400px}
+      .pub .toggle{background:transparent;border:1px solid rgba(190,217,210,0.8);padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:700;color:#245d61}
+
+      /* about */
+      .about{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+      .about p{color:var(--muted)}
+      .about .avatar{width:170px;height:170px;margin-left:0}
+
+      /* seminars */
+      .seminars-grid{grid-template-columns:repeat(3,1fr)}
+      .seminar{background:linear-gradient(180deg,#fff,#fffdfa);padding:14px;border-radius:12px;border:1px solid rgba(208,224,220,0.75);box-shadow:0 6px 16px rgba(35,48,49,0.04);position:relative;transition:transform .25s ease, box-shadow .25s ease}
+      .seminar::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:3px;border-radius:8px;background:linear-gradient(180deg,var(--accent-2),var(--accent));opacity:0.7}
+      .seminar{padding-left:20px}
+      .seminar:hover{transform:translateY(-4px);box-shadow:0 12px 22px rgba(35,48,49,0.1)}
+
+      /* contact */
+      .contact{background:linear-gradient(180deg,#fff,#fffbf3);padding:20px;border-radius:16px;border:1px solid rgba(210,226,221,0.75);box-shadow:0 10px 24px rgba(34,52,53,0.05);position:relative;overflow:hidden}
+      .contact::after{content:'';position:absolute;right:-90px;bottom:-100px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(30,167,155,0.2), rgba(30,167,155,0));pointer-events:none}
+
+      main > .section,.hero{animation:rise .8s ease both}
+      @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+      /* responsive */
+      @media (max-width:900px){
+        body{padding:18px}
+        header{padding:12px 14px}
+        .brand{font-size:20px}
+        .work-grid{grid-template-columns:1fr}
+        .about{grid-template-columns:1fr}
+        .seminars-grid{grid-template-columns:1fr}
+        h1{font-size:36px}
+        .hero{padding:28px}
+        .avatar{width:140px;height:140px}
+        .avatar-wrap{width:140px}
+        .section-title{font-size:24px}
+      }
+
+      @media (max-width:680px){
+        nav{display:none}
+        .hero{flex-direction:column;align-items:flex-start}
+        .avatar-wrap{width:auto;text-align:left}
+      }
+
+      /* reduced motion */
+      @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+      /* small utilities */
+      .row{display:flex;gap:12px;align-items:center}
+      .muted{color:var(--muted)}
+      .center{text-align:center}
+      .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+      .reveal.visible{opacity:1;transform:none}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand"><div class="logo-dot">D</div> Daniela G. Dayag</div>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#seminars">Seminars</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="bubbles" aria-hidden="true">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+          </div>
+          <div class="hero-left">
+            <div class="eyebrow">IT Student · Frontend · UI/UX · QA · Taguig, PH</div>
+            <div class="name-row">
+              <h1>Daniela G. <span class="last">Dayag.</span></h1>
+            </div>
+            <p class="lead">I design and build friendly interfaces that prioritize clarity and usability. I enjoy crafting delightful micro-interactions and clean, accessible UI.</p>
+            <div class="badges">
+              <span class="badge">BS Information Technology</span>
+              <span class="badge">Open to opportunities</span>
+            </div>
+          </div>
+          <div class="avatar-wrap">
+            <div class="avatar">
+              <img src="picture.jpg" alt="Daniela Dayag profile photo" />
+            </div>
+          </div>
+        </section>
+
+        <section id="work" class="section">
+          <div class="section-title">Projects & Work</div>
+          <div class="grid work-grid">
+            <article class="card reveal" data-id="tanimo">
+              <div class="meta">Featured project</div>
+              <h3>Tanimo — Admin Dashboard</h3>
+              <p>A responsive admin dashboard for monitoring system data. I implemented frontend components, responsive layout and accessibility improvements.</p>
+              <div class="tags">
+                <span class="tag">Frontend</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">Responsive</span>
+              </div>
+              <div style="margin-top:12px">
+                <button class="open-btn" data-open="tanimo">View details</button>
+              </div>
+            </article>
+
+            <article class="card reveal pub" id="pub1">
+              <div class="icon">📄</div>
+              <div style="margin-left:6px">
+                <div class="meta muted">Published Research · 2025</div>
+                <h3 style="margin-top:6px">DarkWebAware: Students' Online Dark Web Use</h3>
+                <div class="details">Cognizance Journal of Multidisciplinary Studies, Vol. 5(10), pp. 524–530 · October 2025. Dayag, D. G. (2025) — This study examined online behaviors among students and associated risks.</div>
+                <div style="margin-top:8px">
+                  <a href="https://cognizancejournal.com/vol5issue10/V5I1046.pdf" target="_blank" rel="noreferrer" class="muted">Read paper</a>
+                  <button class="toggle" aria-expanded="false" style="margin-left:8px">More</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" class="section">
+          <div class="section-title">About Me</div>
+          <div class="about">
+            <div class="avatar">DGD</div>
+            <div>
+              <p style="font-weight:600;margin-bottom:10px">Driven IT student building at the intersection of design, code, and curiosity.</p>
+              <p>I'm a BS Information Technology student at the Technological University of the Philippines – Taguig. I focus on frontend development, UI/UX, and quality assurance. I enjoy research, visual design, and clear documentation.</p>
+
+              <div style="margin-top:14px">
+                <div style="font-weight:600;color:var(--muted);font-size:13px;margin-bottom:8px">Skills</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Canva</span>
+                  <span class="tag">Manual Testing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="seminars" class="section">
+          <div class="section-title">Seminars Attended</div>
+          <div class="grid seminars-grid">
+            <div class="seminar reveal">Autonomous Machines & Robotics — TUP · Sep 2025</div>
+            <div class="seminar reveal">Career Development — TUP · Oct 2025</div>
+            <div class="seminar reveal">Virtual Reality — TUP · Oct 2025</div>
+            <div class="seminar reveal">Software & Mobile Development — TUP · Oct 2025</div>
+            <div class="seminar reveal">Game Development — TUP · Oct 2025</div>
+            <div class="seminar reveal">Data Center & Networking — TUP · Oct 2025</div>
+          </div>
+        </section>
+
+        <section id="contact" class="section">
+          <div class="section-title">Contact</div>
+          <div class="contact">
+            <p style="margin-bottom:8px">Let's build something great — feel free to reach out.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <a href="mailto:Eladayag29@gmail.com">Eladayag29@gmail.com</a>
+              <span style="color:var(--muted)">•</span>
+              <a href="tel:+639469711555">0946 971 155</a>
+              <span style="color:var(--muted)">•</span>
+              <a href="https://github.com/Arkyela/tanimo-admin" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+            <div style="margin-top:12px;color:var(--muted);font-size:13px">© 2025 Daniela G. Dayag · Lower Bicutan, Taguig City</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal markup -->
+    <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true" aria-modal="true">
+      <div class="modal" role="document" aria-labelledby="modalTitle">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 id="modalTitle">Project</h3>
+          <button class="close-btn" aria-label="Close modal">✕</button>
+        </div>
+        <div id="modalBody">Project details go here.</div>
+      </div>
+    </div>
+
+    <script>
+      // Smooth scroll for internal anchors
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', e=>{
+          const href = a.getAttribute('href');
+          if(href.length>1){
+            const t=document.querySelector(href);
+            if(t){e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); t.setAttribute('tabindex','-1'); t.focus();}
+          }
+        });
+      });
+
+      // Reveal on scroll
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      },{threshold:0.12});
+      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+      // Modal logic - accessible
+      const backdrop = document.getElementById('modalBackdrop');
+      const modalBody = document.getElementById('modalBody');
+      const modalTitle = document.getElementById('modalTitle');
+      document.querySelectorAll('.open-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.dataset.open;
+          if(id==='tanimo'){
+            modalTitle.textContent = 'Tanimo — Admin Dashboard';
+            modalBody.innerHTML = `<p style="color:var(--muted)">A responsive admin dashboard built to manage and monitor system data. Implemented interactive frontend components, responsive behavior, and accessibility improvements.</p><ul style="margin-top:12px;color:var(--muted)"><li>Frontend: HTML, CSS, JS</li><li>Tools: GitHub, VS Code</li><li>Focus: Accessibility & responsive design</li></ul>`;
+          }
+          openModal();
+        });
+      });
+
+      function openModal(){
+        backdrop.style.display='flex';
+        backdrop.setAttribute('aria-hidden','false');
+        document.body.style.overflow='hidden';
+      }
+      function closeModal(){
+        backdrop.style.display='none';
+        backdrop.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+      }
+      backdrop.querySelector('.close-btn').addEventListener('click', closeModal);
+      backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) closeModal(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && backdrop.style.display==='flex') closeModal(); });
+
+      // Publication toggle
+      document.querySelectorAll('.pub .toggle').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const pub = btn.closest('.pub');
+          const expanded = pub.classList.toggle('expanded');
+          btn.setAttribute('aria-expanded', expanded);
+          btn.textContent = expanded ? 'Less' : 'More';
+        });
+      });
+
+      // Tiny parallax for avatar based on mouse (reduced motion respected)
+      if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+        const av = document.querySelector('.avatar');
+        const hero = document.querySelector('.hero');
+        const bubbles = document.querySelector('.bubbles');
+        hero.addEventListener('mousemove', (e)=>{
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          av.style.transform = `translate(${x*6}px, ${y*6}px) rotate(${x*3}deg)`;
+          bubbles.style.transform = `translate(${x*10}px, ${y*8}px)`;
+        });
+        hero.addEventListener('mouseleave', ()=>{ av.style.transform='none'; bubbles.style.transform='none'; });
+      }
+    </script>
+  </body>
+</html>
